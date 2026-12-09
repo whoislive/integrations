@@ -1,6 +1,7 @@
 # The extension's own Netlify project (not the sites that install it).
 [build]
-  command = "netlify-extension build"
+  # The SDK copies details.md (the listing page) only for extensions with a settings UI; this one has none.
+  command = "netlify-extension build && cp details.md .ntli/site/static/details.md"
   publish = ".ntli/site/static"
 
 [dev]
