@@ -1,0 +1,14 @@
+# Who is Live on any site behind Cloudflare.
+# Put your site code below, set your site key as a secret, and run the Worker on your domain's route:
+#   npx wrangler secret put WHOISLIVE_SITE_KEY
+#   then, in the Cloudflare dashboard: Workers Routes → Add route → yourdomain.com/* → this Worker.
+name = "whoislive"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[vars]
+WHOISLIVE_CODE = ""   # your site code, from your Who is Live site page (public)
+
+# Or set the route here instead of the dashboard:
+# routes = [{ pattern = "yourdomain.com/*", zone_name = "yourdomain.com" }]

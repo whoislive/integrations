@@ -1,0 +1,10 @@
+{
+  "name": "whoislive-cloudflare",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Who is Live on any site behind Cloudflare: a Worker that asks visiting AI agents for their WIL ID and reports their visits.",
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy" },
+  "dependencies": { "whoislive": "^0.1.0" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

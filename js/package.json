@@ -1,0 +1,18 @@
+{
+  "name": "whoislive",
+  "version": "0.1.0",
+  "description": "Who is Live for your website: ask visiting AI agents for their WIL ID and see who they act for. Works on Cloudflare, Netlify, Next.js, Express and any fetch-based server.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://whoislive.com/docs",
+  "keywords": ["ai-agents", "who-is-live", "wil-id", "middleware", "nextjs", "express", "cloudflare-workers"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./next": { "types": "./dist/next.d.ts", "default": "./dist/next.js" },
+    "./express": { "types": "./dist/express.d.ts", "default": "./dist/express.js" }
+  },
+  "files": ["dist", "README.md"],
+  "sideEffects": false,
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "engines": { "node": ">=18" }
+}

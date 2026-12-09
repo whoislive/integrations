@@ -1,0 +1,7 @@
+node_modules
+dist
+.wrangler
+.netlify
+.ntli
+.env*
+.dev.vars*
