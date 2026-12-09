@@ -9,10 +9,10 @@
     "dev": "netlify-extension dev --open"
   },
   "dependencies": {
-    "@netlify/sdk": "^2.0.0"
+    "@netlify/sdk": "^5.0.6"
   },
   "devDependencies": {
-    "@netlify/netlify-plugin-netlify-extension": "^2.0.0",
+    "@netlify/netlify-plugin-netlify-extension": "^1.2.4",
     "typescript": "^5.6.0"
   }
 }

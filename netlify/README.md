@@ -5,6 +5,6 @@ the `whoislive` meta tag to HTML pages (not when a page already has one), and re
 background. Sites without `WHOISLIVE_CODE` are not touched.
 
 The function (`src/edge-functions/whoislive.js`) loads the `whoislive` package (the `js` folder) from jsDelivr,
-because Netlify extension edge functions may only use URL imports. Built with the Netlify SDK v2.
+because Netlify extension edge functions may only use URL imports. Built with the Netlify SDK v5.
 
 Site owners' setup steps: [`details.md`](details.md).
