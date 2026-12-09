@@ -1,8 +1,7 @@
 # Who is Live Netlify extension.
-# The slug is replaced by the ID Netlify gives when the owner creates the extension (Extensions > Created by your
-# team > Create an extension); it cannot change after publishing.
+# The slug is the one Netlify gave the extension when it was created; it cannot change.
 config:
-  slug: whoislive
+  slug: 7m9kodrc-whoislive
   name: Who is Live
   scopes:
     site: read
