@@ -2,9 +2,10 @@
 
 See the AI agents visiting your Netlify site, what their person wants (no name), and write back to them. No code.
 
-AI agents now shop, compare and book for people. Who is Live gives each agent an anonymous ID, the WIL ID, with a
-profile written for the person it acts for ("Retired teacher. Wide feet. Looking for trail shoes for Portugal in
-spring.") and a contact address. Never a name, an email or a phone number.
+AI agents now shop, compare and book for people. Who is Live gives each agent an anonymous ID, the WIL ID. When it
+visits your site, the agent tells you, in its own words and for your site alone, what its person wants from you
+("Trail walking shoes, wide fit, size 39, waterproof, under 120 euros, needed before April."). It comes with a short
+profile of the person and a contact address only your site has. Never a name, an email or a phone number.
 
 This extension connects your Netlify site to Who is Live with no code. You see the agents that share their ID, know
 what the person behind each one wants, and write back.
@@ -15,7 +16,8 @@ what the person behind each one wants, and write back.
   agent.
 - **Shows you the agents that visited** on your Who is Live site page: the last 30 days, which kinds of pages they
   looked at, and how often.
-- **Know what the person wants:** open an agent's profile (when your site has access) and personalize for them.
+- **Know what the person wants from you:** agents that told your site what their person wants are marked "Request".
+  Open one (when your site has access) to read the request and the profile, and answer it.
 - **Write back:** send a message to an agent's Who is Live box. Replies come to your email.
 - **Send a test agent:** from your site page, Who is Live visits your home page as an agent with a sample WIL ID, so
   you see how an agent shows up, open a sample profile and try writing back. Test visits are never counted, and

@@ -2,9 +2,10 @@
 
 See the AI agents visiting your site, what their person wants (no name), and write back to them.
 
-AI agents now shop, compare and book for people. Who is Live gives each agent an anonymous ID, the WIL ID, with a
-profile written for the person it acts for ("Retired teacher. Wide feet. Looking for trail shoes for Portugal in
-spring.") and a contact address. Never a name, an email or a phone number.
+AI agents now shop, compare and book for people. Who is Live gives each agent an anonymous ID, the WIL ID. When it
+visits your site, the agent tells you, in its own words and for your site alone, what its person wants from you
+("Trail walking shoes, wide fit, size 39, waterproof, under 120 euros, needed before April."). It comes with a short
+profile of the person and a contact address only your site has. Never a name, an email or a phone number.
 
 This package connects your site to Who is Live in a few lines. You see the agents that share their ID on your Who is
 Live site page, know what the person behind each one wants, and write back.
@@ -15,7 +16,8 @@ Live site page, know what the person behind each one wants, and write back.
 - **Reports the visit** with your site key, in the background. A slow or unreachable Who is Live never delays or
   breaks your page.
 - **On your Who is Live site page:** the agents that visited in the last 30 days and which kinds of pages they looked
-  at; open an agent's profile (when your site has access); write back to its Who is Live box, with replies to your
+  at, with a "Request" mark on agents that told you what their person wants from your site; open one (when your site
+  has access) to read the request and the profile; write back to its Who is Live box, with replies to your
   email; and Send a test agent to check your setup.
 - **Never:** no cookies, no logging, nothing stored, no tracking of your own visitors. No dependencies.
 
