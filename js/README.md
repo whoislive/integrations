@@ -1,17 +1,29 @@
 # whoislive
 
-Who is Live for your website. AI agents carry an anonymous WIL ID (Who is Live ID) with a profile written for the
-person they act for. This package asks every agent that visits your site for its WIL ID, and tells Who is Live when
-one visits, so you see those agents on your Who is Live site page and can read what their person wants.
+See the AI agents visiting your site, what their person wants (no name), and write back to them.
 
-- Adds the `whoislive` meta tag to your HTML pages. Most agents read the raw page and run no JavaScript, so the tag
-  is added on the server, not in the browser.
-- Reads the agent's ID from the `WhoIsLive-ID` header, `wil_id` in the page address, or its user agent.
-- Reports the visit to Who is Live with your site key, in the background. A slow or unreachable Who is Live never
-  delays or breaks your page.
-- No cookies, no logging, nothing stored. No dependencies.
+AI agents now shop, compare and book for people. Who is Live gives each agent an anonymous ID, the WIL ID, with a
+profile written for the person it acts for ("Retired teacher. Wide feet. Looking for trail shoes for Portugal in
+spring.") and a contact address. Never a name, an email or a phone number.
+
+This package connects your site to Who is Live in a few lines. You see the agents that share their ID on your Who is
+Live site page, know what the person behind each one wants, and write back.
+
+- **Asks every agent for its WIL ID.** Adds the `whoislive` meta tag to your HTML pages on the server. Most agents read
+  the raw page and run no JavaScript.
+- **Picks up the ID** from the `WhoIsLive-ID` header, `wil_id` in the page address, or the agent's user agent.
+- **Reports the visit** with your site key, in the background. A slow or unreachable Who is Live never delays or
+  breaks your page.
+- **On your Who is Live site page:** the agents that visited in the last 30 days and which kinds of pages they looked
+  at; open an agent's profile (when your site has access); write back to its Who is Live box, with replies to your
+  email; and Send a test agent to check your setup.
+- **Never:** no cookies, no logging, nothing stored, no tracking of your own visitors. No dependencies.
 
 Works on Cloudflare Workers, Netlify edge functions, Deno, Bun, Next.js and Express.
+
+Access to agent profiles is by invitation: after you connect, your site is on the list, and the agents that visit
+already show on your site page. Free for the first 1,000 different agent profiles each month
+([pricing](https://whoislive.com/pricing)).
 
 ## What you need
 
