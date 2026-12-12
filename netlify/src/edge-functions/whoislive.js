@@ -4,7 +4,7 @@
 // Settings come from the site's environment variables: WHOISLIVE_CODE (public) and WHOISLIVE_SITE_KEY (secret).
 // Nothing is logged, nothing is stored, no cookies. Extension edge functions may only use URL imports.
 
-import { handleRequest, injectMeta } from "https://cdn.jsdelivr.net/npm/whoislive@0.1.0/dist/index.js";
+import { handleRequest, injectMeta } from "https://cdn.jsdelivr.net/npm/whoislive@0.2.0/dist/index.js";
 
 function env(name) {
   try {

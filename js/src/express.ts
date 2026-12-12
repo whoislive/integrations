@@ -6,7 +6,7 @@
 // It reports agents with a WIL ID, and adds the meta tag to HTML sent with res.send(). Pages written another way can
 // put res.locals.whoisliveMeta (the whole tag) in their template's <head>.
 
-import { guessPathKind, metaTag, readId, report, type Options } from "./index.js";
+import { guessPathKind, metaTag, readId, reportAndHook, type Options } from "./index.js";
 
 interface Req {
   method: string;
@@ -35,7 +35,7 @@ export function whoislive(options: Options) {
       } };
       const found = readId({ headers, url });
       if (found) {
-        void report({ siteKey: options.siteKey, id: found.id, source: found.source, pathKind: (options.pathKind ?? guessPathKind)(new URL(url)), apiBase: options.apiBase });
+        void reportAndHook(options, { id: found.id, source: found.source, pathKind: (options.pathKind ?? guessPathKind)(new URL(url)) });
       }
     }
     if (options.meta !== false) {

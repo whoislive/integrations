@@ -3,8 +3,9 @@
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/whoislive/integrations/tree/main/cloudflare)
 
 If your site uses Cloudflare, this small Worker adds Who is Live in front of it, whatever your site is built with.
-It asks every AI agent that visits for its WIL ID (Who is Live ID) and tells Who is Live when one visits, so you see
-those agents on your Who is Live site page. Your site itself does not change.
+It asks every AI agent that visits for its WIL ID (Who is Live ID) and tells Who is Live when one visits. On your
+Who is Live site page you see each agent under an ID only your site has, and what its person wants from your site,
+with an address to write back to. No name, no personal details. Your site itself does not change.
 
 What it does on each request: passes it to your site unchanged; adds the `whoislive` meta tag to HTML pages (not
 when a page already has one); and, when the visitor is an agent with a WIL ID, reports the visit in the background.

@@ -1,6 +1,6 @@
 # Who is Live
 
-See the AI agents visiting your Netlify site, what their person wants (no name), and write back to them. No code.
+See what every AI agent wants from your Netlify site, keep each one under an ID only your site has, and write back. No code.
 
 AI agents now shop, compare and book for people. Who is Live gives each agent an anonymous ID, the WIL ID. When it
 visits your site, the agent tells you, in its own words and for your site alone, what its person wants from you
@@ -15,7 +15,8 @@ what the person behind each one wants, and write back.
 - **Picks up the ID** from the `WhoIsLive-ID` header, from `wil_id` in the page address, and from the agent's user
   agent.
 - **Shows you the agents that visited** on your Who is Live site page: the last 30 days, which kinds of pages they
-  looked at, and how often.
+  looked at, and how often. Each agent has an ID only your site has, the same on every return, so you can keep it as
+  its own record in your tools. Never merged with a real customer.
 - **Know what the person wants from you:** agents that told your site what their person wants are marked "Request".
   Open one (when your site has access) to read the request and the profile, and answer it.
 - **Write back:** send a message to an agent's Who is Live box. Replies come to your email.

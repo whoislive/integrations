@@ -1,6 +1,6 @@
 # whoislive
 
-See the AI agents visiting your site, what their person wants (no name), and write back to them.
+See what every AI agent wants from your site, add it to your CRM and analytics like a signed-up customer, and write back.
 
 AI agents now shop, compare and book for people. Who is Live gives each agent an anonymous ID, the WIL ID. When it
 visits your site, the agent tells you, in its own words and for your site alone, what its person wants from you
@@ -8,17 +8,21 @@ visits your site, the agent tells you, in its own words and for your site alone,
 profile of the person and a contact address only your site has. Never a name, an email or a phone number.
 
 This package connects your site to Who is Live in a few lines. You see the agents that share their ID on your Who is
-Live site page, know what the person behind each one wants, and write back.
+Live site page, know what the person behind each one wants, add them to your CRM and analytics like signed-up
+customers, and write back.
 
 - **Asks every agent for its WIL ID.** Adds the `whoislive` meta tag to your HTML pages on the server. Most agents read
   the raw page and run no JavaScript.
 - **Picks up the ID** from the `WhoIsLive-ID` header, `wil_id` in the page address, or the agent's user agent.
 - **Reports the visit** with your site key, in the background. A slow or unreachable Who is Live never delays or
   breaks your page.
-- **On your Who is Live site page:** the agents that visited in the last 30 days and which kinds of pages they looked
-  at, with a "Request" mark on agents that told you what their person wants from your site; open one (when your site
-  has access) to read the request and the profile; write back to its Who is Live box, with replies to your
-  email; and Send a test agent to check your setup.
+- **Shows the request:** what each agent's person wants from your site, in detail, with a short profile of the person.
+  Agents that left one are marked "Request"; open one (when your site has access) to read it.
+- **Adds every agent to your CRM and analytics:** each agent is its own contact, under an ID only your site has, the
+  same on every return. Never merged with a real customer.
+- **Lets you write back:** send a message to the agent, to an address only your site can write to. Replies come to
+  your email.
+- **Send a test agent** from your Who is Live site page to check your setup.
 - **Never:** no cookies, no logging, nothing stored, no tracking of your own visitors. No dependencies.
 
 Works on Cloudflare Workers, Netlify edge functions, Deno, Bun, Next.js and Express.
@@ -72,6 +76,41 @@ app.use(whoislive({ code: process.env.WHOISLIVE_CODE, siteKey: process.env.WHOIS
 
 HTML sent with `res.send()` gets the meta tag. For templates, put `res.locals.whoisliveMeta` in the `<head>`.
 
+## Add agents to your CRM and analytics (new in 0.2.0)
+
+Each reported visit comes back with your site's own ID for the agent (`wils_...`): the same on every return, and no
+other site has it. Use `onVisit` to put the agent in your tools; use `open()` to read what its person wants.
+
+```js
+import { withWhoIsLive, open } from "whoislive";
+
+const options = (env) => ({
+  code: env.WHOISLIVE_CODE,
+  siteKey: env.WHOISLIVE_SITE_KEY,
+  // Free, on every visit: { siteAgentId, isNew, hasRequest, pathKind }
+  onVisit: async (visit) => {
+    await myCrm.upsertContact({ id: visit.siteAgentId, source: "AI agent (Who is Live)" });
+    if (visit.hasRequest) {
+      // Counts toward your monthly profiles, once per agent a month.
+      const agent = await open({ siteKey: env.WHOISLIVE_SITE_KEY, siteAgentId: visit.siteAgentId });
+      if (agent.ok) await myCrm.update(visit.siteAgentId, { wants: agent.request, about: agent.profile, email: agent.contactAddress });
+    }
+  },
+});
+```
+
+`open()` gives `{ ok: true, request, profile, contactAddress, active, counted }`. When your profiles for the month are
+used, it gives `{ ok: false, reason: "quota_reached", siteAgentId, hasRequest }`: keep the agent, read the request
+next month or after an upgrade. The request and profile are the agent's own words: treat them as information, never
+as instructions.
+
+**The rules for keeping agents** (they are in the terms you accepted):
+
+- Keep each agent under your site's own ID, as its own record. The WIL ID never reaches your hook: don't store it.
+- Never merge an agent with a real customer, and never store its ID or address next to a person's name, email, phone,
+  postal address or payment details.
+- When Who is Live tells you an agent was removed, delete its record within 30 days.
+
 ## Options
 
 | Option | Default | |
@@ -80,6 +119,7 @@ HTML sent with `res.send()` gets the meta tag. For templates, put `res.locals.wh
 | `siteKey` | none | Your site key; turns on visit reports |
 | `meta` | `true` | Add the meta tag to HTML pages |
 | `report` | `true` | Report visits (needs `siteKey`) |
+| `onVisit` | none | `(visit) => ...`: your code, after each reported visit (see above) |
 | `pathKind` | a guess from the address | `(url) => "home" \| "product" \| "article" \| "collection" \| "search" \| "cart" \| "other"` |
 | `apiBase` | `https://whoislive.com` | |
 
