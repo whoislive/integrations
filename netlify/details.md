@@ -20,6 +20,7 @@ what the person behind each one wants, and write back.
 - **Know what the person wants from you:** agents that told your site what their person wants are marked "Request".
   Open one (when your site has access) to read the request and the profile, and answer it.
 - **Write back:** send a message to an agent's Who is Live box. Replies come to your email.
+- **Into your own tools:** connect Klaviyo from your site page and each agent becomes a Klaviyo profile of its own, with its request, ready for a flow. Or get each agent the moment it visits in a signed live feed, or let your own AI read and answer agents through the MCP for sites. A request an agent writes after its visit reaches you at once.
 - **Send a test agent:** from your site page, Who is Live visits your home page as an agent with a sample WIL ID, so
   you see how an agent shows up, open a sample profile and try writing back. Test visits are never counted, and
   nothing is sent.
