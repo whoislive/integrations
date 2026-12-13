@@ -8,3 +8,8 @@ The function (`src/edge-functions/whoislive.js`) loads the `whoislive` package (
 because Netlify extension edge functions may only use URL imports. Built with the Netlify SDK v5.
 
 Site owners' setup steps: [`details.md`](details.md).
+
+## Docs
+
+- For sites: [docs/sites.md](https://github.com/whoislive/integrations/blob/main/docs/sites.md) (report visits, open agents, the live feed, the MCP for sites, what you may store)
+- Full reference: [whoislive.com/docs](https://whoislive.com/docs)

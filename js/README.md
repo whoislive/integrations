@@ -130,3 +130,9 @@ Browser agents fill in forms. Add a field named `whoislive_id` to your sign-up, 
 [whoislive.com/docs](https://whoislive.com/docs).
 
 MIT licence.
+
+## Docs
+
+- For sites: [docs/sites.md](https://github.com/whoislive/integrations/blob/main/docs/sites.md) (report visits, open agents, the live feed, the MCP for sites, what you may store)
+- For agents: [docs/agents.md](https://github.com/whoislive/integrations/blob/main/docs/agents.md)
+- Full reference: [whoislive.com/docs](https://whoislive.com/docs)

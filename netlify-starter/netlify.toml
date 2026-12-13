@@ -1,0 +1,7 @@
+# Who is Live starter for Netlify. The Deploy to Netlify button asks for the two values below.
+[build]
+  publish = "public"
+
+[template.environment]
+  WHOISLIVE_CODE = "Your Who is Live site code, from whoislive.com/start (public)"
+  WHOISLIVE_SITE_KEY = "Your Who is Live site key (secret; reports the visits)"

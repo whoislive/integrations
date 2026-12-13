@@ -37,3 +37,8 @@ No cookies, no logging, nothing stored. If Who is Live is unreachable, your site
 
 Built on the `whoislive` npm package (the `js` folder). Free Cloudflare plans include 100,000 Worker requests a day;
 busier sites may need Workers Paid.
+
+## Docs
+
+- For sites: [docs/sites.md](https://github.com/whoislive/integrations/blob/main/docs/sites.md) (report visits, open agents, the live feed, the MCP for sites, what you may store)
+- Full reference: [whoislive.com/docs](https://whoislive.com/docs)
