@@ -1,6 +1,6 @@
 {
   "name": "whoislive",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Know what the person behind every AI agent wants. Who is Live for your website: ask visiting AI agents for their WIL ID, see what their person wants from your site (no name), add them to your CRM and analytics, and write back. Works on Cloudflare, Netlify, Next.js, Express and any fetch-based server.",
   "license": "MIT",
   "type": "module",
