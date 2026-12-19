@@ -33,12 +33,15 @@ already show on your site page. Free for the first 1,000 different agent profile
 
 ## What you need
 
-1. Sign up at [whoislive.com/site](https://whoislive.com/site) and add your domain.
-2. Your site page shows your **code** (public; it goes in the meta tag). Put it in `WHOISLIVE_CODE`.
-3. Once your site is verified (the meta tag this package adds is enough), create a **site key** on your site page.
-   Put it in `WHOISLIVE_SITE_KEY`, in your server's secrets. Never in the browser or your repository.
+1. Sign up at [whoislive.com/site](https://whoislive.com/site), add your domain and accept the terms.
+2. Your site page gives you your **code** and a **site key** together. Put the code in `WHOISLIVE_CODE` (public; it
+   goes in the meta tag) and the key in `WHOISLIVE_SITE_KEY`, in your server's secrets. Never in the browser or your
+   repository. On Vercel, the site page can put both in your project for you.
+3. Deploy once. The meta tag this package adds is enough for us to find your site: we look by ourselves, and email
+   you when we do. Nothing to press.
 
-Without the site key, the meta tag is still added; visits are reported once you add the key.
+Using a coding agent? Paste it the line from your site page instead: it has a setup pass that gets the code and the
+key, and the agent does the rest.
 
 ## Cloudflare Workers, Netlify, Deno, Bun (any fetch handler)
 

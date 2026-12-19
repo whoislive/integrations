@@ -27,12 +27,13 @@ what the person behind each one wants, and write back.
 
 ## Set it up
 
-1. Sign up at whoislive.com/site and add your site's domain. Your site page shows your **code**.
+1. Sign up at whoislive.com/site, add your site's domain and accept the terms. Your site page gives you your **code**
+   and a **site key** together.
 2. Install this extension on your team. In Netlify, open your site → **Site configuration** → **Environment
-   variables**, and add `WHOISLIVE_CODE` with your code. Deploy.
-3. Back on your site page, press the check button to verify your site.
-4. Once verified, create a site key on your site page and add it as a secret environment variable
-   `WHOISLIVE_SITE_KEY` (scopes: Functions). Deploy again. Agents with a WIL ID show on your site page from then on.
+   variables**: add `WHOISLIVE_CODE` with your code, and `WHOISLIVE_SITE_KEY` with your key as a secret (scopes:
+   Functions). Deploy once.
+3. That is all. We find Who is Live on your site by ourselves and email you. Agents with a WIL ID show on your site
+   page from then on.
 
 Your site must be built by Netlify from Git: extensions do not run on sites uploaded by drag and drop.
 

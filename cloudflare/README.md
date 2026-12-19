@@ -13,17 +13,17 @@ No cookies, no logging, nothing stored. If Who is Live is unreachable, your site
 
 ## Set it up (about ten minutes)
 
-1. **Sign up** at whoislive.com/site and add your domain. Your site page shows your **code**.
+1. **Sign up** at whoislive.com/site, add your domain and accept the terms. Your site page gives you your **code**
+   and a **site key** together.
 2. **Deploy the Worker.** Press the Deploy to Cloudflare button above, or from this folder:
    `npm install`, then `npx wrangler deploy`.
-3. **Add your code.** In the Cloudflare dashboard, open the Worker → Settings → Variables, and set `WHOISLIVE_CODE`
-   to your code (or put it in `wrangler.toml` before deploying).
+3. **Add your code and key.** In the Cloudflare dashboard, open the Worker → Settings → Variables: set
+   `WHOISLIVE_CODE` to your code, and add `WHOISLIVE_SITE_KEY` as a Secret (or `npx wrangler secret put
+   WHOISLIVE_SITE_KEY`).
 4. **Put it on your domain.** Dashboard → your domain → Workers Routes → Add route: `yourdomain.com/*` (and
    `www.yourdomain.com/*` if you use www) → this Worker.
-5. **Check.** Back on your site page, press the check button. The meta tag the Worker adds verifies your site.
-6. **Add your site key.** Once verified, create a site key on your site page, and set it as a secret:
-   `npx wrangler secret put WHOISLIVE_SITE_KEY` (or dashboard → Variables → Add, type Secret). Visits are reported
-   from then on.
+5. **That is all.** We find the meta tag the Worker adds by ourselves, at the first agent visit or within 15 minutes,
+   and email you. Visits are reported from then on.
 
 **To remove it,** delete the route (or the Worker). Your site is exactly as before.
 
